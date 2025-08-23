@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSpeak</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+
+  <style>
+html, body {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+      background-color: #0a0014;
+      color: #fff;
+       transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+      
+
+   .top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 1000;
+  background: transparent;
+  box-sizing: border-box;
+}
+.center-nav {
+  flex: 1;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;                
+  font-family: 'Inter', sans-serif;
+  transition: 0.3s ease;
+}
+.nav-left {
+  flex: 1;
+}
+
+
+.nav-btn:hover {
+  color: #f500ff;
+  text-shadow: 0 0 6px #f500ff80;
+}
+
+
+
+    .logo-link {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .btn-glow {
+  white-space: nowrap;
+  padding: 10px 24px;
+  max-width: 150px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 0 12px #ff00cc88;
+  border: 2px solid #f500ff;
+  color: #f500ff;
+  background: transparent;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+body.light-mode .btn-glow {
+  border: 2px solid #b100ff;
+  background-color: #f5e7ff;
+  color: #b100ff;
+  box-shadow: 0 0 12px #b100ff66;
+}
+
+body.light-mode .btn-glow:hover {
+  background: #b100ff;
+  color: white;
+}
+
+.btn-glow:hover {
+  background: #f500ff;
+  color: #0a0014;
+  transform: scale(1.05);
+}
+
+    .btn-glow:hover {
+       background: #f500ff;
+  color: #0a0014;
+  transform: scale(1.05);
+}
+/* Use the same pink color in both modes */
+.btn-glow {
+  white-space: nowrap;
+  padding: 10px 24px;
+  max-width: 160px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+
+  border: 2px solid #c633ff;        
+  color: #c633ff;                    
+  background-color: transparent;    
+  box-shadow: 0 0 12px #c633ff88;    
+}
+
+.btn-glow:hover {
+  background-color: #c633ff;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Light mode keeps the same color */
+body.light-mode .btn-glow {
+  border: 2px solid #c633ff;
+  color: #c633ff;
+  background-color: #fcecff;
+  box-shadow: 0 0 12px #c633ff66;
+}
+
+body.light-mode .btn-glow:hover {
+  background-color: #c633ff;
+  color: white;
+}
+
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle at 20% 30%, #ff008040 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, #8000ff40 0%, transparent 60%),
+                  #0a0014;
+    }
+
+    .hero-content {
+  max-width: 700px;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.btn-glow,
+.btn-glow:link,
+.btn-glow:visited {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 10px 24px;
+  max-width: 160px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 30px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+
+  border: 2px solid #c633ff;
+  color: #c633ff;
+  background-color: transparent;
+  box-shadow: 0 0 12px #c633ff88;
+  transition: 0.3s ease;
+}
+
+.btn-glow:hover {
+  background-color: var(--accent-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+
+    .hero-logo {
+      font-size: 54px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    transition: filter 0.4s ease;
+
+    }
+    .hero-logo-img:hover {
+  filter: drop-shadow(0 0 20px #ff00cc) drop-shadow(0 0 30px #ff00ccaa);
+}
+
+   .hero-tagline {
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  color: #ddd;
+  margin-bottom: 20px;
+  margin-top: 20px; 
+}
+
+    .hero-mission {
+      font-size: 16px;
+      color: #bbb;
+      margin-bottom: 40px;
+    }
+
+   .hero-buttons {
+  margin-top: 40px;
+  margin-bottom: 60px; 
+}
+
+    .hero-handle {
+      font-size: 12px;
+      color: #666;
+    }
+.hero-logo-img {
+  max-width: 420px; 
+  width: 85%;
+  margin: 0 0 30px 0; 
+  transform: translateY(20px);
+}
+
+
+    .practice-section {
+      background-color: #f5f7fa;
+      color: #000;
+      padding: 80px 20px;
+    }
+
+    .practice-section .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .practice-section textarea {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      background-color: #f9f9f9;
+      resize: none;
+      margin-bottom: 20px;
+    }
+
+    .practice-section button {
+      background-color: #00cba9;
+      color: #fff;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .practice-section h2 {
+      color: #00796b;
+      margin-bottom: 10px;
+    }
+
+    .practice-section h3 {
+      text-align: left;
+      margin: 20px 0 10px;
+    }
+    /* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal box */
+.modal-content {
+  background-color: #1a001f;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 24px #ff00cc44;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  color: #fff;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 28px;
+  color: #ff00cc;
+  cursor: pointer;
+}
+
+/* Inputs */
+.modal-content input {
+  width: 90%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: none;
+  background: #2c0036;
+  color: #fff;
+}
+
+.modal-content input::placeholder {
+  color: #ccc;
+}
+
+#loginStatus {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #ff6699;
+}
+  .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: #f500ff;
+    }
+    .footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #ccc;
+  background-color: transparent;
+  margin-top: 40px;
+  opacity: 0.8;
+}
+.nav-actions {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+body.light-mode {
+  --bg-color: #fefefe;
+  --text-color: #121212;
+  --accent-color: #a000ff;
+  --btn-bg: #f2ebff;
+  --card-bg: #ffffff;
+}
+
+.hero.light-mode {
+  background: radial-gradient(circle at 20% 30%, #d38ff540 0%, transparent 60%),
+              radial-gradient(circle at 80% 70%, #bb6cf540 0%, transparent 60%),
+              var(--bg-color);
+}
+
+.btn-glow {
+  background: var(--btn-bg);
+  border: 2px solid var(--accent-color);
+  color: var(--accent-color);
+  box-shadow: 0 0 12px var(--accent-color)55;
+}
+
+  .theme-toggle {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: 0.3s ease;
+  }
+
+  .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Light theme overrides */
+ body.light-mode {
+  background-color: #fefaff;
+  color: #111;
+}
+
+body.light-mode .hero {
+  background: radial-gradient(circle at 20% 30%, #ffd8ff 0%, transparent 60%),
+              radial-gradient(circle at 80% 70%, #e6ccff 0%, transparent 60%),
+              #fefaff;
+   transition: background 0.6s ease;            
+}
+
+body.light-mode .hero-tagline,
+body.light-mode .hero-mission {
+  color: #4a0055 !important;
+}
+
+body.light-mode .hero-content {
+  color: #111;
+}
+
+body.light-mode .btn-glow {
+  border: 2px solid #b100ff;
+  background-color: #f5e7ff;
+  color: #b100ff;
+}
+
+body.light-mode .btn-glow:hover {
+  background: #b100ff;
+  color: white;
+}
+
+body.light-mode .nav-btn,
+body.light-mode .logo-link {
+  color: #2c0036;
+}
+
+body.light-mode .nav-btn:hover {
+  color: #b100ff;
+}
+/* Toggle Container */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  margin-left: 10px;
+}
+
+/* Hide checkbox */
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider Track */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #888;
+  border-radius: 30px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: background-color 0.4s;
+}
+
+/* Toggle Ball (icon) */
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  top: 4px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+/* Sun/Moon icons */
+.slider .moon-icon, .slider .sun-icon {
+  position: absolute;
+  top: 6px;
+  font-size: 14px;
+  color: #fff;
+  transition: 0.3s;
+  opacity: 0;
+}
+
+.slider .moon-icon {
+  left: 8px;
+}
+
+.slider .sun-icon {
+  right: 8px;
+}
+
+
+.theme-switch input:checked + .slider {
+  background-color: #b100ff;
+}
+
+.theme-switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+
+.theme-switch input:checked + .slider .sun-icon {
+  opacity: 1;
+}
+
+.theme-switch input:not(:checked) + .slider .moon-icon {
+  opacity: 1;
+}
+.figma-toggle {
+  position: relative;
+  display: inline-block;
+  width: 70px;
+  height: 36px;
+  margin-left: 10px;
+}
+
+.figma-toggle input {
+  display: none;
+}
+
+.toggle-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#e0f7ff, #a0d2eb);
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+.sky {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.sun {
+  width: 20px;
+  height: 20px;
+  background: #FFD93D;
+  border-radius: 50%;
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  transition: all 0.5s ease;
+  z-index: 2;
+}
+
+.cloud {
+  background: #fff;
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+  transition: 0.5s ease;
+}
+
+.cloud1 {
+  width: 12px; height: 12px;
+  top: 10px; left: 30px;
+}
+
+.cloud2 {
+  width: 16px; height: 16px;
+  top: 16px; left: 38px;
+}
+
+.moon {
+  width: 16px;
+  height: 16px;
+  background: #FFFACD;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: 40px;
+  opacity: 0;
+  transition: 0.5s ease;
+  z-index: 2;
+}
+
+.stars {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 8px 2px white, 20px 8px white, 12px 12px white;
+  opacity: 0;
+  transition: 0.5s ease;
+}
+
+
+.figma-toggle input:checked + .toggle-inner {
+  background: linear-gradient(#1a0033, #0a0014);
+}
+
+.figma-toggle input:checked + .toggle-inner .sun,
+.figma-toggle input:checked + .toggle-inner .cloud {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.figma-toggle input:checked + .toggle-inner .moon {
+  opacity: 1;
+  transform: translateX(-25px);
+}
+
+.figma-toggle input:checked + .toggle-inner .stars {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.figma-toggle input:checked + .toggle-inner {
+  background: linear-gradient(#1a0033, #0a0014);
+}
+
+
+.figma-toggle input:checked + .toggle-inner .moon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.figma-toggle input:checked + .toggle-inner .stars {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+.figma-toggle input:checked + .toggle-inner .sun,
+.figma-toggle input:checked + .toggle-inner .cloud {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+
+.sun,
+.cloud {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+.moon,
+.stars {
+  opacity: 0;
+  transform: translateX(10px);
+}
+.practice-container,
+textarea,
+.btn-glow,
+.footer,
+.top-bar .logo-link,
+h2, p, h3 {
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+.sun,
+.moon,
+.stars,
+.cloud {
+  transition: all 0.4s ease;
+}
+body,
+.hero,
+.hero-content,
+.nav-btn,
+.logo-link,
+.btn-glow,
+.footer,
+h1, h2, h3, p,
+textarea,
+.modal-content,
+input,
+.figma-toggle .sun,
+.figma-toggle .moon,
+.figma-toggle .stars,
+.figma-toggle .cloud {
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+body {
+  transition: background-color 0.6s ease, color 0.6s ease, filter 0.6s ease;
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+ <header class="top-nav">
+  <div class="nav-left">
+    <a href="#home" class="logo-link"><i class="fa-solid fa-microphone-lines"></i> ClearSpeak</a>
+  </div>
+  
+  <nav class="center-nav">
+    <a href="#home" class="nav-btn">Home</a>
+    <a href="resources.html" class="nav-btn">Learning Resources</a>
+    <a href="contact.html" class="nav-btn">Contact Us</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="btn-glow" onclick="openLogin()">Login</button>
+    <!-- toggle -->
+    <label class="figma-toggle">
+      <input type="checkbox" id="themeToggle" onchange="toggleTheme()" />
+      <div class="toggle-inner">
+        <div class="sky">
+          <div class="cloud cloud1"></div>
+          <div class="cloud cloud2"></div>
+          <div class="sun"></div>
+          <div class="moon"></div>
+          <div class="stars"></div>
+        </div>
+      </div>
+    </label>
+  </div>
+</header>
+
+
+
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <img src="light theme logo.png" alt="ClearSpeak Logo" class="hero-logo-img">
+
+      <p class="hero-tagline">AI-Powered Spoken English Coach</p>
+      <p class="hero-mission">
+        Helping students from every background speak confidently with real-time AI feedback on pronunciation and grammar.
+      </p>
+      <div class="hero-buttons">
+       <a href="practice.html" class="btn-glow">Start Practicing</a>
+
+
+      </div>
+    
+    </div>
+  </section>
+  <!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+    <h2>Login to ClearSpeak</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button class="btn-glow" onclick="loginUser()">Login</button>
+    <p id="loginStatus"></p>
+  </div>
+</div>
+<script>
+  function openLogin() {
+    document.getElementById('loginModal').style.display = 'flex';
+  }
+
+  function closeLogin() {
+    document.getElementById('loginModal').style.display = 'none';
+  }
+
+  function loginUser() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+
+    
+    if (user === 'admin' && pass === '1234') {
+      document.getElementById('loginStatus').textContent = '✅ Login successful!';
+      setTimeout(() => {
+        closeLogin();
+        window.location.href = 'practice.html';
+      }, 1000);
+    } else {
+      document.getElementById('loginStatus').textContent = '❌ Invalid credentials.';
+    }
+  }
+  
+ function toggleTheme() {
+    const body = document.body;
+    const checkbox = document.getElementById("themeToggle");
+
+    if (checkbox.checked) {
+      
+      body.classList.remove("light-mode");
+      localStorage.setItem("theme", "dark");
+    } else {
+      
+      body.classList.add("light-mode");
+      localStorage.setItem("theme", "light");
+    }
+  }
+
+  window.onload = () => {
+    const savedTheme = localStorage.getItem("theme");
+    const toggle = document.getElementById("themeToggle");
+
+    if (savedTheme === "light") {
+      document.body.classList.add("light-mode");
+      toggle.checked = false; 
+    } else {
+      document.body.classList.remove("light-mode");
+      toggle.checked = true;  
+    }
+  
+  }
+
+  function openLogin() {
+    document.getElementById('loginModal').style.display = 'flex';
+  }
+
+  function closeLogin() {
+    document.getElementById('loginModal').style.display = 'none';
+  }
+
+  function loginUser() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+
+    if (user === 'admin' && pass === '1234') {
+      document.getElementById('loginStatus').textContent = '✅ Login successful!';
+      setTimeout(() => {
+        closeLogin();
+        window.location.href = 'practice.html';
+      }, 1000);
+    } else {
+      document.getElementById('loginStatus').textContent = '❌ Invalid credentials.';
+    }
+  }
+
+
+  </script>
+<footer class="footer">
+  <p>&copy; 2025 RudyJai. All rights reserved.</p>
+  
+</footer>
+
+
+
+  
+
+</body>
+</html>

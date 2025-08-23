@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - ClearSpeak</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0014;
+      color: #fff;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .logo-link {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .btn-glow {
+      border: 2px solid #c633ff;
+      color: #c633ff;
+      background: transparent;
+      border-radius: 30px;
+      font-weight: bold;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 12px #c633ff88;
+    }
+
+    .btn-glow:hover {
+      background: #c633ff;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .contact-container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 16px rgba(255, 0, 204, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, textarea {
+      margin-bottom: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 15px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #bbb;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .submit-btn {
+      align-self: center;
+      padding: 12px 30px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #ccc;
+      background-color: transparent;
+      margin-top: 40px;
+      opacity: 0.8;
+    }
+
+    /* LIGHT MODE */
+    body.light-mode {
+      background: #fefaff;
+      color: #222;
+    }
+
+    body.light-mode .logo-link {
+      color: #2c0036;
+    }
+
+    body.light-mode .btn-glow {
+      border: 2px solid #c633ff;
+      background-color: #fcecff;
+      color: #c633ff;
+      box-shadow: 0 0 12px #c633ff66;
+    }
+
+    body.light-mode .btn-glow:hover {
+      background-color: #c633ff;
+      color: white;
+    }
+
+    body.light-mode .contact-container {
+      background: #fff;
+      color: #222;
+      box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-mode input,
+    body.light-mode textarea {
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    body.light-mode input::placeholder,
+    body.light-mode textarea::placeholder {
+      color: #888;
+    }
+
+    body.light-mode .footer-note {
+      color: #666;
+    }
+
+    body.light-mode .footer {
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <a href="index.html" class="logo-link"><i class="fa-solid fa-microphone-lines"></i> ClearSpeak</a>
+    <a href="index.html"><button class="btn-glow">← Back to Home</button></a>
+  </div>
+
+  <div class="contact-container">
+    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+    <form onsubmit="submitForm(event)">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="5" placeholder="Your Message..." required></textarea>
+      <button type="submit" class="btn-glow submit-btn">Send Message</button>
+    </form>
+    <p class="footer-note">We'll get back to you within 24–48 hours. Thank you for reaching out!</p>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 RudyJai. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme management (from localStorage)
+    window.onload = () => {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+      }
+    };
+
+    function submitForm(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      fetch('http://localhost:5000/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert("✅ Thank you! Your message has been received.");
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+      })
+      .catch(err => {
+        alert("❌ Failed to send message.");
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practice - ClearSpeak</title>
+   <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 30%, #ff008040 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, #8000ff40 0%, transparent 60%),
+                  #0a0014;
+      color: #ffffff;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: transparent;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+    }
+
+    .logo-link {
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .practice-container {
+      max-width: 600px;
+      margin: 120px auto 60px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 0 16px rgba(255, 0, 204, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .practice-container h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .practice-container p {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 30px;
+    }
+
+    h3 {
+      text-align: left;
+      margin: 20px 0 10px;
+      font-size: 16px;
+      color: #dddddd;
+    }
+
+    textarea {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      resize: none;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.05);
+    }
+
+    textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+    .btn-glow {
+      background: transparent;
+      border: 2px solid #f500ff;
+      color: #f500ff;
+      padding: 12px 24px;
+      font-size: 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 12px #ff00cc88;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-glow:hover {
+      background: #f500ff;
+      color: #0a0014;
+      transform: scale(1.05);
+    }
+    .footer {
+  text-align: center;
+  font-size: 14px;
+  padding: 20px;
+  color: #ccc;
+  opacity: 0.8;
+  margin-top: 40px;
+}
+select, option {
+  color: white;
+  background-color: #1a1a1a;
+  border: none;
+  outline: none;
+}
+
+select:focus {
+  box-shadow: 0 0 10px #ff00cc88;
+}
+ .footer {
+    text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #ccc;
+  background-color: transparent;
+  margin-top: 40px;
+  opacity: 0.8;
+}
+body.light-mode {
+  background: #fefaff;
+  color: #121212;
+}
+
+body.light-mode .top-bar .logo-link {
+  color: #2c0036;
+}
+
+body.light-mode .practice-container {
+  background: #ffffff;
+  color: #121212;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .practice-container h2,
+body.light-mode .practice-container p,
+body.light-mode h3 {
+  color: #2c0036;
+}
+
+body.light-mode textarea,
+body.light-mode #challengeSelect {
+  background-color: #f4f2f7;
+  color: #121212;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode textarea::placeholder {
+  color: #888;
+}
+
+body.light-mode .btn-glow {
+  border: 2px solid #c633ff;
+  background-color: #fcecff;
+  color: #c633ff;
+  box-shadow: 0 0 12px #c633ff66;
+}
+
+body.light-mode .btn-glow:hover {
+  background-color: #c633ff;
+  color: white;
+}
+
+body.light-mode .footer {
+  color: #888;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <a class="logo-link" href="index.html">← Back to Home</a>
+    <span class="logo-link">ClearSpeak Practice</span>
+  </div>
+
+  <div class="practice-container">
+    <h2><i class="fas fa-microphone"></i> Practice</h2>
+    <p>Practice your English. Get feedback. Speak with confidence.</p>
+
+    <button class="btn-glow" id="recordBtn">🎤 Start Speaking</button>
+
+    <div>
+      <h3><i class="fas fa-headphones-alt"></i> You Said:</h3>
+      <textarea id="transcript" placeholder="Your speech will appear here..." rows="4" readonly></textarea>
+    </div>
+
+    <div style="margin: 30px 0;">
+      <h3><i class="fas fa-keyboard"></i> Type a Sentence:</h3>
+      <textarea id="typedInput" placeholder="Type your sentence here..." rows="3"></textarea>
+      <button class="btn-glow" onclick="submitTypedSentence()">Get Feedback</button>
+      <!-- Inside .practice-container, replace the existing Speaking Challenges section with this -->
+
+<div style="margin: 40px 0 20px;">
+  <h3><i class="fas fa-lightbulb"></i> Speaking Challenges</h3>
+  <p>Choose a topic and speak or type about it. We'll help you refine it!</p>
+
+  <select id="challengeSelect" style="width: 100%; padding: 10px; border-radius: 12px; background-color: rgba(255,255,255,0.07); color: white; margin-bottom: 20px;">
+    <option value="">-- Select a challenge --</option>
+    <option value="Talk about your last vacation.">Talk about your last vacation.</option>
+    <option value="Describe your favorite movie.">Describe your favorite movie.</option>
+    <option value="Explain your daily routine.">Explain your daily routine.</option>
+    <option value="What would you do on a rainy day?">What would you do on a rainy day?</option>
+    <option value="Talk about a person you admire.">Talk about a person you admire.</option>
+  </select>
+
+  <textarea id="challengeInput" placeholder="Write your answer or speak it aloud..." rows="3"></textarea>
+
+  <!-- 🎤 NEW mic button for challenge speech -->
+  <button class="btn-glow" id="challengeMicBtn">🎤 Speak Challenge</button>
+
+  <button class="btn-glow" onclick="submitChallenge()">Get Feedback</button>
+</div>
+
+    </div>
+
+    <div>
+      <h3><i class="fas fa-brain"></i> AI Feedback:</h3>
+      <textarea id="feedback" placeholder="Corrected sentence will appear here..." rows="8" readonly></textarea>
+    </div>
+
+    <button class="btn-glow" id="speakBtn"><i class="fas fa-volume-up"></i> Hear Correction</button>
+  </div>
+
+  <script>
+    const recordBtn = document.getElementById('recordBtn');
+    const transcriptBox = document.getElementById('transcript');
+
+    let recognition;
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+
+      recognition.onstart = function () {
+        recordBtn.textContent = '🎤 Listening...';
+      };
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        transcriptBox.value = transcript;
+        recordBtn.textContent = '🎤 Start Speaking';
+
+        getCorrection(transcript);
+      };
+
+      recognition.onerror = function () {
+        recordBtn.textContent = '🎤 Try Again';
+        alert('Speech recognition error.');
+      };
+
+      recordBtn.addEventListener('click', () => {
+        recognition.start();
+      });
+    } else {
+      alert('Speech Recognition not supported in this browser.');
+    }
+
+    function getCorrection(text) {
+      document.getElementById('feedback').value = "⏳ Analyzing...";
+
+      fetch('http://localhost:5000/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('feedback').value = data.corrected || "⚠️ No correction returned.";
+      })
+      .catch(err => {
+        console.error("Correction error:", err);
+        document.getElementById('feedback').value = "❌ Failed to get response from AI.";
+      });
+    }
+
+    function submitTypedSentence() {
+      const userText = document.getElementById('typedInput').value;
+
+      if (!userText.trim()) {
+        alert("Please type a sentence first.");
+        return;
+      }
+
+      document.getElementById('feedback').value = "⏳ Analyzing...";
+
+      fetch('http://localhost:5000/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: userText })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('transcript').value = userText;
+        document.getElementById('feedback').value = data.corrected || "⚠️ No correction returned.";
+      })
+      .catch(err => {
+        console.error("Typed correction error:", err);
+        document.getElementById('feedback').value = "❌ Failed to get response from AI.";
+      });
+    }
+    function submitChallenge() {
+  const prompt = document.getElementById('challengeSelect').value;
+  const response = document.getElementById('challengeInput').value;
+
+  if (!prompt || !response.trim()) {
+    alert("Please select a challenge and enter your response.");
+    return;
+  }
+
+  const fullText = `${prompt} ${response}`;
+  document.getElementById('feedback').value = "⏳ Analyzing...";
+
+  fetch('http://localhost:5000/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: fullText })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('transcript').value = fullText;
+    document.getElementById('feedback').value = data.corrected || "⚠️ No correction returned.";
+  })
+  .catch(err => {
+    console.error("Challenge correction error:", err);
+    document.getElementById('feedback').value = "❌ Failed to get response from AI.";
+  });
+}
+
+
+    document.getElementById('speakBtn').addEventListener('click', () => {
+     let correctedText = document.getElementById('feedback').value;
+
+
+correctedText = correctedText.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+
+      if (!correctedText) {
+        alert("No feedback to speak.");
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(correctedText);
+      utterance.lang = 'en-US';
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(v => v.lang === 'en-US');
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+      
+    });
+    // 🎤 Speaking Challenge mic support
+const challengeMicBtn = document.getElementById('challengeMicBtn');
+const challengeInput = document.getElementById('challengeInput');
+
+if (recognition) {
+  challengeMicBtn.addEventListener('click', () => {
+    challengeMicBtn.textContent = '🎤 Listening...';
+    recognition.start();
+
+    recognition.onresult = function (event) {
+      const speech = event.results[0][0].transcript;
+      challengeInput.value = speech;
+      challengeMicBtn.textContent = '🎤 Speak Challenge';
+    };
+
+    recognition.onerror = function () {
+      challengeMicBtn.textContent = '🎤 Try Again';
+      alert('Speech recognition error.');
+    };
+  });
+}
+// Auto apply saved theme
+window.onload = () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+  } else {
+    document.body.classList.remove("light-mode");
+  }
+};
+
+    
+
+    </script>
+    <footer class="footer">
+    <p>Powered by 💜 Intel</p>
+  </footer>
+  <footer class="footer">
+  <p>&copy; 2025 RudyJai. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Resources - ClearSpeak</title>
+   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0014;
+      color: white;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: transparent;
+    }
+
+    .logo-link {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .btn-glow {
+      border: 2px solid #f500ff;
+      color: #f500ff;
+      background: transparent;
+      border-radius: 30px;
+      font-weight: bold;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 12px #ff00cc88;
+    }
+
+    .btn-glow:hover {
+      background: #f500ff;
+      color: #0a0014;
+      transform: scale(1.05);
+    }
+
+    .page-title {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 28px;
+    }
+
+    .resources-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 0 16px rgba(255, 0, 204, 0.1);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px #ff00cc55;
+    }
+
+    .card i {
+      font-size: 36px;
+      color: #f500ff;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .back-button {
+      text-align: center;
+      margin-top: 20px;
+    }
+     .footer {
+    text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #ccc;
+  background-color: transparent;
+  margin-top: 40px;
+  opacity: 0.8;
+}
+/* Light Theme Variables */
+body.light-mode {
+  background-color: #fefaff;
+  color: #111;
+}
+
+body.light-mode .card {
+  background: #ffffff;
+  color: #222;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .card h3 {
+  color: #2c0036;
+}
+
+body.light-mode .card p {
+  color: #444;
+}
+
+body.light-mode .btn-glow {
+  background: #f2ebff;
+  color: #a000ff;
+  border: 2px solid #a000ff;
+  box-shadow: 0 0 8px #a000ff55;
+}
+
+body.light-mode .btn-glow:hover {
+  background: #a000ff;
+  color: white;
+}
+
+body.light-mode .footer {
+  color: #444;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="logo-link"><i class="fa-solid fa-microphone-lines" style="color: #ffffff;"></i> ClearSpeak</a>
+    <a href="index.html"><button class="btn-glow">← Back to Home</button></a>
+  </div>
+
+  <h1 class="page-title">📚 Learning Resources</h1>
+
+  <div class="resources-container">
+
+    <div class="card">
+      <i class="fa-solid fa-seedling"></i>
+      <h3>Beginner English Lessons</h3>
+      <p>Start with basics like greetings, introductions, and everyday vocabulary.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-spell-check"></i>
+      <h3>Interactive Grammar Exercises</h3>
+      <p>Practice tenses, sentence structure, and grammar through interactive quizzes.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-puzzle-piece"></i>
+      <h3>Vocabulary Building Games</h3>
+      <p>Improve your vocabulary using fun flashcards, word games, and challenges.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-video"></i>
+      <h3>Video Tutorials</h3>
+      <p>Watch curated video lessons on pronunciation, fluency, and real conversations.</p>
+    </div>
+
+  </div>
+  <footer class="footer">
+  <p>&copy; 2025 RudyJai. All rights reserved.</p>
+</footer>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light-mode");
+    }
+  });
+</script>
+
+
+</body>
+</html>
