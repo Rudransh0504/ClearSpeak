@@ -40,13 +40,19 @@ html, body {
   background: transparent;
   box-sizing: border-box;
 }
-.center-nav {
-  flex: 1;
-  display: flex;
-  gap: 30px;
-  justify-content: center;
-  align-items: center;
-}
+  .center-nav {
+    /* center the nav links horizontally with respect to the header (and logo)
+       Use absolute centering so the links remain visually centered regardless
+       of the logo width on the left or actions on the right */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    z-index: 1010;
+  }
 
 .nav-btn {
   text-decoration: none;
@@ -374,6 +380,28 @@ body.light-mode .btn-glow:hover {
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
+}
+
+/* Responsive: on narrow screens, restore normal flow so the center-nav doesn't overlap */
+@media (max-width: 880px) {
+  .top-nav {
+    padding: 12px 16px;
+  }
+  .center-nav {
+    position: static;
+    transform: none;
+    margin: 8px auto 0;
+    justify-content: center;
+    gap: 18px;
+    order: 2;
+  }
+  .nav-left {
+    order: 1;
+  }
+  .nav-actions {
+    order: 3;
+    justify-content: flex-end;
+  }
 }
 
 body.light-mode {
@@ -706,7 +734,113 @@ input,
 body {
   transition: background-color 0.6s ease, color 0.6s ease, filter 0.6s ease;
 }
+ .chatbot-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #c633ff;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 0 12px #c633ff80;
+      z-index: 9999;
+      transition: 0.3s;
+    }
+    .chatbot-btn:hover {transform: scale(1.1);}
 
+    .chatbot-window {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      width: 320px;
+      height: 420px;
+      background: #1a001f;
+      border: 2px solid #c633ff;
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 0 20px #c633ff66;
+      z-index: 9999;
+    }
+
+    body.light-mode .chatbot-window {
+      background: #ffffff;
+      border-color: #b100ff;
+      box-shadow: 0 0 20px #b100ff55;
+    }
+
+    .chatbot-header {
+      background: #c633ff;
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #fff;
+    }
+    body.light-mode .chatbot-messages {color: #111;}
+
+    .chatbot-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #c633ff44;
+    }
+
+    .chatbot-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      outline: none;
+      font-family: 'Poppins';
+    }
+    .chatbot-input button {
+      background: #c633ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-left: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .chatbot-input button:hover {opacity: 0.85;}
+
+    .msg-user {
+      background: #c633ff33;
+      align-self: flex-end;
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .msg-bot {
+      background: #ffffff22;
+      align-self: flex-start;
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    body.light-mode .msg-user {background: #e2b3ff;}
+    body.light-mode .msg-bot {background: #f3e7ff;}
 
 
 
@@ -741,6 +875,7 @@ body {
         </div>
       </div>
     </label>
+    
   </div>
 </header>
 
@@ -775,6 +910,25 @@ body {
     <p id="loginStatus"></p>
   </div>
 </div>
+ <!-- ✅ Chatbot -->
+  <button class="chatbot-btn" onclick="toggleChatbot()">
+    <i class="fa-solid fa-comments"></i>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      ClearSpeak AI
+      <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="toggleChatbot()"></i>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="msg-bot">👋 Hi there! Ask me anything about improving your English fluency.</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
 <script>
   function openLogin() {
     document.getElementById('loginModal').style.display = 'flex';
@@ -851,6 +1005,54 @@ body {
       document.getElementById('loginStatus').textContent = '❌ Invalid credentials.';
     }
   }
+// ✅ Chatbot functions
+    function toggleChatbot() {
+      const chat = document.getElementById('chatbotWindow');
+      chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+   async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const message = input.value.trim();
+  if (!message) return;
+
+  const messagesDiv = document.getElementById("chatbotMessages");
+
+  // User message
+  const userMsg = document.createElement("div");
+  userMsg.classList.add("msg-user");
+  userMsg.textContent = message;
+  messagesDiv.appendChild(userMsg);
+  input.value = "";
+
+  // Scroll to bottom
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+  // Bot placeholder
+  const botMsg = document.createElement("div");
+  botMsg.classList.add("msg-bot");
+  botMsg.textContent = "💬 Thinking...";
+  messagesDiv.appendChild(botMsg);
+
+  try {
+    // 🔗 Connect to your Express backend
+    const response = await fetch("http://localhost:5000/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+
+    const data = await response.json();
+
+    botMsg.textContent = data.reply || "Sorry, I didn’t catch that.";
+  } catch (error) {
+    console.error("❌ Chat request failed:", error);
+    botMsg.textContent = "⚠️ Unable to connect to server.";
+  }
+
+  // Scroll again
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
 
 
   </script>

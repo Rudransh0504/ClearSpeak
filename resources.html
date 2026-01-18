@@ -72,11 +72,20 @@
       backdrop-filter: blur(10px);
       text-align: center;
       transition: 0.3s ease;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
     .card:hover {
       transform: scale(1.03);
       box-shadow: 0 0 20px #ff00cc55;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid rgba(198,51,255,0.28);
+      outline-offset: 4px;
     }
 
     .card i {
@@ -170,11 +179,11 @@ body.light-mode .footer {
       <p>Practice tenses, sentence structure, and grammar through interactive quizzes.</p>
     </div>
 
-    <div class="card">
+    <a href="games.html" class="card" aria-label="Open Vocabulary Building Games">
       <i class="fa-solid fa-puzzle-piece"></i>
       <h3>Vocabulary Building Games</h3>
       <p>Improve your vocabulary using fun flashcards, word games, and challenges.</p>
-    </div>
+    </a>
 
     <div class="card">
       <i class="fa-solid fa-video"></i>

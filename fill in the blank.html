@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fill in the Blank | ClearSpeak</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap for quick nice UI -->
+  <!-- Removed - using custom CSS instead -->
+
+  <style>
+    :root {
+      --card-bg: #1a0022;
+      --page-bg: #0a0014;
+      --accent: #c633ff;
+      --text-primary: #ffffff;
+      --text-secondary: #ccc;
+      --correct-color: #66bb6a;
+      --wrong-color: #e53935;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0014;
+      font-family: "Poppins", sans-serif;
+      padding: 28px 12px;
+      margin: 0;
+      color: var(--text-primary);
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    body.light-mode {
+      --card-bg: #ffffff;
+      --page-bg: #fefaff;
+      --text-primary: #111111;
+      --text-secondary: #666666;
+      background: #fefaff;
+    }
+
+    .back-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      /* position at top-right */
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 200;
+    }
+
+    .logo-link {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+      transition: all 0.3s ease;
+    }
+
+    .logo-link:hover {
+      color: var(--accent);
+    }
+
+    body.light-mode .logo-link {
+      color: #2c0036;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 640px) {
+      .back-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        top: 12px;
+        right: 12px;
+      }
+    }
+
+    .quiz-card {
+      max-width: 680px;
+      margin: 24px auto;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(198, 51, 255, 0.15);
+      border: 2px solid #c633ff33;
+      padding: 36px 28px;
+      position: relative;
+    }
+
+    .option-btn {
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.2s;
+      text-align: left;
+      border: 2px solid #c633ff44;
+      background: rgba(198, 51, 255, 0.08);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    body.light-mode .option-btn {
+      background: rgba(198, 51, 255, 0.05);
+      border-color: #c633ff33;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(198, 51, 255, 0.15);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .option-btn.correct {
+      background: #c8e6c9;
+      border-color: var(--correct-color);
+      color: #1b5e20;
+    }
+
+    .option-btn.wrong {
+      background: #ffcdd2;
+      border-color: var(--wrong-color);
+      color: #b71c1c;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .meta-row h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: white;
+    }
+
+    .small-muted {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #c633ff33;
+      margin: 16px 0;
+    }
+
+    #sentence {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin: 20px 0 !important;
+    }
+
+    #options {
+      margin: 24px 0;
+    }
+
+    .btn-primary, .btn-outline-secondary {
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c633ff, #7a00cc);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(198, 51, 255, 0.4);
+    }
+
+    #next-btn {
+      min-width: 120px;
+    }
+
+    #restart-btn {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #restart-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    #endMessage {
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 70px 12px 20px;
+      }
+
+      .back-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        top: 12px;
+        right: 12px;
+      }
+
+      .logo-link {
+        font-size: 16px;
+        top: 12px;
+        left: 12px;
+      }
+
+      .quiz-card {
+        padding: 24px 16px;
+        margin: 16px 8px;
+      }
+
+      #sentence {
+        font-size: 16px;
+      }
+
+      .meta-row h4 {
+        font-size: 20px;
+      }
+
+      .button-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .button-row > div {
+        width: 100%;
+      }
+
+      .btn-primary, #restart-btn, .back-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="logo-link"><i class="fa-solid fa-microphone-lines"></i> ClearSpeak</a>
+  <a href="games.html" class="back-btn">← Back to Games</a>
+
+  <div class="quiz-card" id="quizCard">
+    <div class="meta-row mb-2">
+      <div>
+        <h4 id="title" class="mb-0">Fill in the Blank</h4>
+        <div class="small-muted" id="question-number">Question 1 of 1</div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="small-muted" id="best-score">Best: —</div>
+        <div class="small-muted" id="current-score">Score: 0</div>
+      </div>
+    </div>
+
+    <hr />
+
+    <p id="sentence" class="fs-5 my-3">Loading question…</p>
+    <div id="options" class="mt-3"></div>
+
+    <div class="button-row">
+      <div>
+        <button id="next-btn" class="btn-primary" style="display:none;">Next</button>
+      </div>
+      <div>
+        <button id="restart-btn" style="display:none;">Restart Quiz</button>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <p id="endMessage" class="fw-semibold" style="display:none;"></p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // --- DOM refs (guarded) ---
+      const sentenceEl = document.getElementById("sentence");
+      const optionsEl = document.getElementById("options");
+      const nextBtn = document.getElementById("next-btn");
+      const restartBtn = document.getElementById("restart-btn");
+      const qNumberEl = document.getElementById("question-number");
+      const bestScoreEl = document.getElementById("best-score");
+      const currentScoreEl = document.getElementById("current-score");
+      const endMessageEl = document.getElementById("endMessage");
+
+      if (!sentenceEl || !optionsEl || !nextBtn) {
+        console.error("Critical DOM elements missing. Aborting.");
+        return;
+      }
+
+      // --- sound effects (play safely) ---
+      const correctSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b43b0d3b4.mp3?filename=correct-2-46134.mp3");
+      const wrongSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_03c6138fa3.mp3?filename=wrong-buzzer-6268.mp3");
+
+      function safePlay(audio) {
+        audio.currentTime = 0;
+        audio.play?.().catch(() => { /* autoplay blocked; ignore */ });
+      }
+
+      // --- quiz data ---
+      const quizData = [
+        {
+          sentence: "The teacher asked us to ___ our homework on time.",
+          options: ["submit", "ignore", "forget"],
+          correct: "submit"
+        },
+        {
+          sentence: "He gave a very ___ speech at the farewell.",
+          options: ["boring", "eloquent", "silent"],
+          correct: "eloquent"
+        },
+        {
+          sentence: "The athlete showed great ___ after his injury.",
+          options: ["resilience", "fear", "laziness"],
+          correct: "resilience"
+        },
+        {
+          sentence: "A ___ person avoids spending too much money.",
+          options: ["generous", "frugal", "extravagant"],
+          correct: "frugal"
+        },
+        {
+          sentence: "The sunset was so ___ that everyone stopped to admire it.",
+          options: ["vivid", "dull", "pale"],
+          correct: "vivid"
+        }
+      ];
+
+      // --- state ---
+      let currentQuestion = 0;
+      let score = 0;
+
+      // --- localStorage helpers ---
+      const STORAGE_KEY = "fillGameBest";
+      function loadBest() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const val = raw != null ? parseInt(raw, 10) : null;
+        return Number.isFinite(val) ? val : null;
+      }
+      function saveBestIfBetter(newScore) {
+        const best = loadBest();
+        if (best === null || newScore > best) {
+          localStorage.setItem(STORAGE_KEY, String(newScore));
+          return true;
+        }
+        return false;
+      }
+
+      function renderBest() {
+        const best = loadBest();
+        bestScoreEl.textContent = best !== null ? `🏆 Best: ${best} / ${quizData.length}` : "🏆 Best: —";
+      }
+      function renderCurrentScore() {
+        currentScoreEl.textContent = `Score: ${score}`;
+      }
+
+      // --- UI helpers ---
+      function clearOptions() {
+        optionsEl.innerHTML = "";
+      }
+
+      function enableAllButtons(enable) {
+        const btns = optionsEl.querySelectorAll("button.option-btn");
+        btns.forEach(b => b.disabled = !enable);
+      }
+
+      function createOptionButton(text, correctAnswer) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-outline-primary option-btn";
+        btn.textContent = text;
+        btn.addEventListener("click", () => handleAnswer(btn, correctAnswer));
+        return btn;
+      }
+
+      // --- flow functions ---
+      function loadQuestion() {
+        endMessageEl.style.display = "none";
+        nextBtn.style.display = "none";
+        restartBtn.style.display = "none";
+
+        const q = quizData[currentQuestion];
+        if (!q) {
+          showCompletion();
+          return;
+        }
+        qNumberEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+        sentenceEl.textContent = q.sentence;
+        clearOptions();
+
+        // shuffle options (non-destructive)
+        const opts = [...q.options].sort(() => 0.5 - Math.random());
+        opts.forEach(opt => {
+          const btn = createOptionButton(opt, q.correct);
+          optionsEl.appendChild(btn);
+        });
+
+        enableAllButtons(true);
+        renderCurrentScore();
+      }
+
+      function handleAnswer(button, correctAnswer) {
+        // disable all while evaluating
+        enableAllButtons(false);
+
+        const chosen = button.textContent;
+        if (chosen === correctAnswer) {
+          button.classList.add("correct");
+          safePlay(correctSound);
+          score++;
+          renderCurrentScore();
+        } else {
+          button.classList.add("wrong");
+          safePlay(wrongSound);
+          // highlight the correct one
+          const all = optionsEl.querySelectorAll("button.option-btn");
+          all.forEach(b => {
+            if (b.textContent === correctAnswer) b.classList.add("correct");
+          });
+        }
+
+        // show Next or Finish
+        if (currentQuestion < quizData.length - 1) {
+          nextBtn.style.display = "inline-block";
+        } else {
+          // last question -> show restart/finish
+          restartBtn.style.display = "inline-block";
+          nextBtn.style.display = "none";
+          // finalize best score now (allow user to see result)
+          const improved = saveBestIfBetter(score);
+          renderBest();
+          endMessageEl.style.display = "block";
+          endMessageEl.textContent = `You answered all questions. Final Score: ${score} / ${quizData.length}${improved ? " — New Best! 🎉" : ""}`;
+        }
+      }
+
+      nextBtn.addEventListener("click", () => {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+          loadQuestion();
+        } else {
+          showCompletion();
+        }
+      });
+
+      restartBtn.addEventListener("click", () => {
+        // restart quiz but keep best score
+        currentQuestion = 0;
+        score = 0;
+        renderCurrentScore();
+        loadQuestion();
+      });
+
+      function showCompletion() {
+        nextBtn.style.display = "none";
+        restartBtn.style.display = "inline-block";
+        clearOptions();
+        sentenceEl.textContent = "🎉 Quiz complete!";
+        qNumberEl.textContent = "Quiz Complete";
+        endMessageEl.style.display = "block";
+        endMessageEl.textContent = `Your Score: ${score} / ${quizData.length}`;
+        const improved = saveBestIfBetter(score);
+        if (improved) endMessageEl.textContent += " — New Best! 🎉";
+        renderBest();
+      }
+
+      // --- initialize ---
+      renderBest();
+      score = 0;
+      currentQuestion = 0;
+      renderCurrentScore();
+      loadQuestion();
+    });
+  </script>
+</body>
+</html>

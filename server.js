@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
@@ -21,17 +23,17 @@ app.post('/feedback', async (req, res) => {
 
   try {
     const response = await axios.post(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyCBRStV0XMDIsdSgzW17TAz60HkmBHtEJQ',
-      {
-        contents: [{
-          role: 'user',
-          parts: [{ text: `Correct this sentence grammatically and naturally: "${text}"` }]
-        }]
-      },
-      {
-        headers: { 'Content-Type': 'application/json' }
-      }
-    );
+  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+  {
+    contents: [{
+      role: 'user',
+      parts: [{ text: `Correct this sentence grammatically and naturally: "${text}"` }]
+    }]
+  },
+  {
+    headers: { 'Content-Type': 'application/json' }
+  }
+);
 
     const reply = response.data?.candidates?.[0]?.content?.parts?.[0]?.text || text;
     console.log("✅ Gemini Response:", reply);
@@ -40,6 +42,40 @@ app.post('/feedback', async (req, res) => {
   } catch (error) {
     console.error("❌ Gemini API error:", error.response?.data || error.message);
     res.status(500).json({ message: "Failed to get correction." });
+  }
+});
+// 💬 Chatbot Route (Gemini API for AI Assistant)
+app.post('/chat', async (req, res) => {
+  const { message } = req.body;
+  console.log(`💭 Chat Prompt: "${message}"`);
+
+  if (!message || typeof message !== 'string') {
+    return res.status(400).json({ reply: "Invalid input" });
+  }
+
+  try {
+    const response = await axios.post(
+  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+  {
+    contents: [
+      {
+        role: 'user',
+        parts: [{ text: `You are ClearSpeak AI, a friendly English improvement coach. Reply helpfully to: "${message}"` }]
+      }
+    ]
+  },
+  {
+    headers: { 'Content-Type': 'application/json' }
+  }
+);
+
+    const reply = response.data?.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn’t get that.";
+    console.log("🤖 Gemini Chat Reply:", reply);
+    res.json({ reply });
+
+  } catch (error) {
+    console.error("❌ Chat error:", error.response?.data || error.message);
+    res.status(500).json({ reply: "Error contacting Gemini API" });
   }
 });
 

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synonym Shooter | ClearSpeak</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #0a0014;
+      --card-bg: #1a0022;
+      --accent: #c633ff;
+      --text-primary: #ffffff;
+      --text-secondary: #ccc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0014, #1a0022);
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    body.light-mode {
+      --page-bg: #fefaff;
+      --card-bg: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #666666;
+      background: linear-gradient(135deg, #fefaff, #f5e7ff);
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+      .logo-link {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        z-index: 1000;
+        background: rgba(0,0,0,0.2);
+        padding: 6px 10px;
+        border-radius: 8px;
+        backdrop-filter: blur(4px);
+      }
+
+      .logo-link .fa-book {
+        background: rgba(255,255,255,0.06);
+        padding: 6px;
+        border-radius: 6px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25) inset;
+      }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .container {
+      text-align: center;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    #scoreboard {
+      margin: 15px 0;
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    #wordDisplay {
+      color: var(--text-primary);
+      font-size: 24px;
+      margin: 15px 0;
+      font-weight: 600;
+      padding: 15px;
+      background: rgba(198, 51, 255, 0.1);
+      border-radius: 10px;
+      border: 2px solid rgba(198, 51, 255, 0.3);
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 60vh;
+      background: rgba(198, 51, 255, 0.05);
+      border: 2px solid rgba(198, 51, 255, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: 0 8px 32px rgba(198, 51, 255, 0.1);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: 0;
+      padding: 12px 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c633ff, #7a00cc);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(198, 51, 255, 0.4);
+      transition: all 0.2s;
+      border: none;
+      user-select: none;
+    }
+
+    .balloon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(198, 51, 255, 0.6);
+    }
+
+    .balloon.correct {
+      background: linear-gradient(135deg, #66bb6a, #43a047);
+      box-shadow: 0 4px 15px rgba(102, 187, 106, 0.4);
+    }
+
+    .balloon.wrong {
+      background: linear-gradient(135deg, #e53935, #c62828);
+      box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+    }
+
+    body.light-mode #gameArea {
+      background: rgba(198, 51, 255, 0.03);
+      border-color: rgba(198, 51, 255, 0.2);
+    }
+
+    body.light-mode #wordDisplay {
+      background: rgba(198, 51, 255, 0.08);
+      border-color: rgba(198, 51, 255, 0.25);
+    }
+
+    @media (max-width: 640px) {
+      .back-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+        top: 12px;
+        right: 12px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      #gameArea {
+        height: 50vh;
+      }
+
+      #wordDisplay {
+        font-size: 20px;
+        padding: 12px;
+      }
+
+      .balloon {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="logo-link"><i class="fa-solid fa-microphone-lines"></i> ClearSpeak</a>
+  <a href="games.html" class="back-btn">← Back to Games</a>
+
+  <div class="container">
+    <h1> Synonym Shooter</h1>
+    <div id="scoreboard">
+      Score: <span id="score">0</span> | 🏆 Best: <span id="best">0</span>
+    </div>
+    <div id="wordDisplay"></div>
+    <div id="gameArea"></div>
+  </div>
+
+  <!-- Sound Effects -->
+  <audio id="correctSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_9b7fdd11d6.mp3"></audio>
+  <audio id="wrongSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_438ca6bb03.mp3"></audio>
+  <audio id="popSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_68e2b7d228.mp3"></audio>
+
+  <script>
+    const gameArea = document.getElementById('gameArea');
+    const scoreDisplay = document.getElementById('score');
+    const bestDisplay = document.getElementById('best');
+    const wordDisplay = document.getElementById('wordDisplay');
+    const correctSound = document.getElementById('correctSound');
+    const wrongSound = document.getElementById('wrongSound');
+    const popSound = document.getElementById('popSound');
+
+    let score = 0;
+    let bestScore = localStorage.getItem('synonymBest') || 0;
+    bestDisplay.textContent = bestScore;
+
+    const words = [
+      { word: "Happy", synonyms: ["Joyful", "Sad", "Angry", "Bitter"], correct: "Joyful" },
+      { word: "Quick", synonyms: ["Slow", "Rapid", "Lazy", "Calm"], correct: "Rapid" },
+      { word: "Bright", synonyms: ["Dull", "Shiny", "Dark", "Sad"], correct: "Shiny" },
+      { word: "Cold", synonyms: ["Hot", "Chilly", "Warm", "Burning"], correct: "Chilly" },
+      { word: "Strong", synonyms: ["Weak", "Fragile", "Mighty", "Soft"], correct: "Mighty" }
+    ];
+
+    let currentWord = null;
+
+    function startGame() {
+      score = 0;
+      scoreDisplay.textContent = score;
+      newRound();
+    }
+
+    function newRound() {
+      gameArea.innerHTML = '';
+      currentWord = words[Math.floor(Math.random() * words.length)];
+      wordDisplay.textContent = `Word: ${currentWord.word}`;
+
+      currentWord.synonyms.forEach((syn) => {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.textContent = syn;
+        balloon.style.left = Math.random() * 80 + '%';
+        gameArea.appendChild(balloon);
+
+        let y = 0;
+        const fall = setInterval(() => {
+          y += 1;
+          balloon.style.bottom = y + 'px';
+          if (y > gameArea.clientHeight) {
+            clearInterval(fall);
+            balloon.remove();
+          }
+        }, 20 + Math.random() * 20);
+
+        balloon.addEventListener('click', () => {
+          clearInterval(fall);
+          popSound.play?.().catch(() => {}); // 🎵 pop sound
+
+          let isCorrect = syn === currentWord.correct;
+          if (isCorrect) {
+            balloon.classList.add('correct');
+            score += 10;
+            correctSound.play?.().catch(() => {});
+          } else {
+            balloon.classList.add('wrong');
+            score -= 5;
+            wrongSound.play?.().catch(() => {});
+          }
+
+          updateScore();
+          const allBalloons = gameArea.querySelectorAll('.balloon');
+          allBalloons.forEach(b => b.style.pointerEvents = 'none');
+
+          setTimeout(() => {
+            newRound();
+          }, 600);
+        });
+      });
+    }
+
+    function updateScore() {
+      scoreDisplay.textContent = score;
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem('synonymBest', bestScore);
+        bestDisplay.textContent = bestScore;
+      }
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
